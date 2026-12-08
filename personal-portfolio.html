@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Biraj Malepati — Business Analyst, Marketing Analyst and Supply Chain Analyst. SQL, Python, Power BI and Tableau.">
+<link rel="icon" href="data:,">
+<title>Biraj Malepati — Business · Marketing · Supply Chain Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0a10; --bg2:#101018; --card:#14141e; --ink:#ece8df; --muted:#a49e92;
+  --faint:#6f6a60; --line:rgba(236,232,223,.14); --gold:#c9a24b; --gold-soft:rgba(201,162,75,.14);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",-apple-system,"Segoe UI",sans-serif;
+}
+body.light{
+  color-scheme:light;
+  --bg:#f4f1ea; --bg2:#ece7db; --card:#faf7f0; --ink:#1c1a16; --muted:#5c564a;
+  --faint:#8a8375; --line:rgba(28,26,22,.16); --gold:#9a741f; --gold-soft:rgba(154,116,31,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.65;transition:background .4s,color .4s;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1px 1px at 12% 22%,var(--gold) 50%,transparent 51%),radial-gradient(1px 1px at 84% 14%,var(--gold) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 62%,var(--gold) 50%,transparent 51%),radial-gradient(1px 1px at 28% 78%,var(--gold) 50%,transparent 51%),radial-gradient(1px 1px at 93% 44%,var(--gold) 50%,transparent 51%),radial-gradient(1px 1px at 5% 58%,var(--gold) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 45% 8%,var(--gold) 50%,transparent 51%),radial-gradient(1px 1px at 57% 88%,var(--gold) 50%,transparent 51%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:0 24px;position:relative}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1280px;margin:auto;padding:18px 28px;display:flex;align-items:center;gap:20px}
+.wordmark{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:.04em}
+.wordmark b{color:var(--gold);font-weight:600}
+.topnav{margin-left:auto;display:flex;gap:30px}
+.topnav a{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.topnav a:hover{color:var(--gold)}
+.theme-btn{margin-left:auto;width:46px;height:46px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:17px;display:grid;place-items:center}
+.topnav + .theme-btn{margin-left:6px}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+.hero{text-align:center;padding:96px 24px 30px;position:relative}
+.eyebrow{font-size:12px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin:0 0 26px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(58px,11vw,118px);line-height:1.02;margin:0;letter-spacing:.01em}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.roles{margin:26px 0 0;font-size:clamp(14px,2.4vw,18px);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.roles span{color:var(--gold);margin:0 .35em}
+.hero .lede{font-family:var(--serif);font-style:italic;font-size:clamp(19px,3vw,24px);line-height:1.55;color:var(--muted);max-width:34em;margin:34px auto 0}
+.hero-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:12px 26px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:transparent;min-height:46px}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#141005;font-weight:500}
+.btn.gold:hover{color:#141005;opacity:.88}
+.explore{margin:64px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted);font-size:11px;letter-spacing:.42em;text-transform:uppercase}
+.explore i{width:1px;height:74px;background:linear-gradient(var(--gold),transparent);display:block}
+.chapters{padding:56px 0 30px;overflow:hidden}
+.chapters .select{text-align:center;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin:0 0 34px}
+.viewport{overflow:hidden}
+.track{display:flex;gap:20px;justify-content:center;padding:0 16px}
+.chapter{display:none;position:relative;flex:none;width:min(320px,82vw);min-height:440px;text-align:left;border:1px solid var(--line);border-top:2px solid var(--accent,var(--gold));background:linear-gradient(170deg,var(--card),var(--bg2));color:var(--ink);padding:30px 28px 34px;flex-direction:column;overflow:hidden;opacity:.55;transform:scale(.97);transition:opacity .5s,transform .5s,border-color .5s}
+.chapter.shown{display:flex}
+.chapter.active{opacity:1;transform:scale(1);border-color:color-mix(in srgb,var(--gold) 55%,transparent);border-top-color:var(--accent,var(--gold))}
+.chapter .ghost{position:absolute;right:-6px;bottom:-38px;font-family:var(--serif);font-size:210px;line-height:1;color:var(--gold);opacity:.09;pointer-events:none}
+.chapter .preview{color:var(--faint);font-size:14.5px;line-height:1.9;flex:1}
+.chapter .preview b{color:var(--muted);font-weight:400}
+.chapter .arrow{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;color:var(--muted);transition:all .4s}
+.chapter.active .arrow{background:var(--gold);border-color:var(--gold);color:#141005}
+.chapter .num{color:var(--gold);font-size:12px;letter-spacing:.3em;margin-bottom:12px}
+.chapter .ctitle{display:block;font-family:var(--serif);font-weight:500;font-size:31px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.chapter .cdesc{display:block;color:var(--muted);font-size:14.5px;margin:14px 0 0;max-width:26ch}
+.carousel-ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:30px}
+.ctl-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px}
+.ctl-btn:hover{border-color:var(--gold);color:var(--gold)}
+.dots{display:flex;gap:9px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--faint);opacity:.5}
+.dots button.on{background:var(--gold);opacity:1}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:70px 0 0}
+.metric{padding:34px 22px;text-align:center;border-left:1px solid var(--line)}
+.metric:first-child{border-left:0}
+.metric b{font-family:var(--serif);font-weight:500;font-size:46px;color:var(--gold);display:block;line-height:1}
+.metric span{display:block;color:var(--muted);font-size:13.5px;margin-top:10px;line-height:1.5}
+section{padding:96px 0 10px}
+.sec-eyebrow{font-size:12px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+.sec-title{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6.5vw,62px);line-height:1.08;margin:0}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-sub{color:var(--muted);font-size:17px;max-width:60ch;margin:20px 0 0}
+.role-switch{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+.role-switch button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 20px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;min-height:44px}
+.role-switch button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#141005;font-weight:500}
+.focus{border-left:1px solid var(--gold);padding:6px 0 6px 26px;margin-top:30px}
+.focus p{margin:0;font-size:17px;max-width:64ch}
+.focus ul{margin:16px 0 0;padding:0;list-style:none;color:var(--muted)}
+.focus li{margin:9px 0;padding-left:22px;position:relative}
+.focus li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+.focus b{color:var(--ink);font-weight:500}
+.project{display:grid;grid-template-columns:64px 1fr auto;gap:24px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start}
+.project:first-of-type{margin-top:44px;border-top:1px solid var(--line)}
+.project .pnum{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--gold);padding-top:4px}
+.project h3{font-family:var(--serif);font-weight:500;font-size:30px;margin:0;line-height:1.2}
+.project h3 a:hover{color:var(--gold)}
+.project .repo{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.project p{color:var(--muted);margin:14px 0 0;max-width:68ch}
+.project ul{margin:14px 0 0;padding:0;list-style:none;color:var(--muted)}
+.project li{margin:7px 0;padding-left:22px;position:relative}
+.project li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+.project li b,.project p b{color:var(--ink);font-weight:500}
+.project .result{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--gold);white-space:nowrap;padding-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+.timeline{margin-top:48px;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:210px 1fr;gap:34px;padding:36px 0;border-bottom:1px solid var(--line)}
+.job .when{color:var(--gold);font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding-top:8px}
+.job .when span{display:block;color:var(--faint);letter-spacing:.08em;text-transform:none;font-size:14px;margin-top:6px}
+.job h3{font-family:var(--serif);font-weight:500;font-size:30px;margin:0}
+.job .org{color:var(--muted);font-style:italic;font-family:var(--serif);font-size:19px}
+.job ul{margin:16px 0 0;padding:0;list-style:none;color:var(--muted)}
+.job li{margin:8px 0;padding-left:22px;position:relative;max-width:70ch}
+.job li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+.job li b{color:var(--ink);font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.col{padding:34px 30px 10px 0;border-bottom:1px solid var(--line)}
+.col + .col{border-left:1px solid var(--line);padding-left:30px}
+.col h3{font-family:var(--serif);font-weight:500;font-size:26px;margin:0}
+.col>p{color:var(--faint);font-style:italic;font-family:var(--serif);font-size:17px;margin:6px 0 18px}
+.col ul{list-style:none;margin:0 0 26px;padding:0;color:var(--muted)}
+.col li{margin:9px 0}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.edu .col h3{font-size:28px}
+.edu .deg{color:var(--gold);font-family:var(--serif);font-style:italic;font-size:20px;margin:8px 0 4px}
+.edu p{color:var(--muted);margin:4px 0 26px}
+.contact{text-align:center;padding:110px 24px 90px}
+.contact .sec-eyebrow{margin-bottom:20px}
+.contact h2{font-family:var(--serif);font-weight:500;font-size:clamp(42px,7.5vw,72px);line-height:1.1;margin:0}
+.contact h2 em{font-style:italic;color:var(--gold)}
+.contact p{color:var(--muted);font-size:17px;max-width:52ch;margin:24px auto 0}
+.contact .hero-actions{margin-top:40px}
+.publish{border:1px solid var(--line);padding:34px;margin:0 0 80px}
+.publish h2{font-family:var(--serif);font-weight:500;font-size:27px;margin:0 0 10px}
+.publish p,.publish li{color:var(--muted);font-size:15px}
+.publish ol{margin:14px 0 22px;padding-left:20px}
+.publish li{margin:7px 0}
+code{font-size:.92em;background:var(--gold-soft);color:var(--gold);padding:2px 7px;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:30px 28px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:1280px;margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13px;letter-spacing:.1em}
+footer a{color:var(--muted)}footer a:hover{color:var(--gold)}
+@media(max-width:820px){
+  .topnav{display:none}
+  .hero{padding-top:64px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric:nth-child(3){border-left:0}
+  .metric{border-top:1px solid var(--line)}
+  .metric:nth-child(-n+2){border-top:0}
+  .project{grid-template-columns:1fr;gap:8px}
+  .project .result{padding-top:0}
+  .job{grid-template-columns:1fr;gap:8px}
+  .cols,.edu{grid-template-columns:1fr}
+  .col + .col{border-left:0;padding-left:0}
+  section{padding-top:72px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .track,.chapter{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="wordmark" href="#top"><b>B.</b> Malepati</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">☾</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <p class="eyebrow">Biraj Malepati — Portfolio</p>
+    <h1>Biraj <em>Malepati</em></h1>
+    <p class="roles">Business Analyst <span>·</span> Marketing <span>·</span> Supply Chain</p>
+    <p class="lede">I turn operational data into decisions people can act on — from 5.38M-record forecasting pipelines to dashboards leadership actually reads.</p>
+    <div class="hero-actions">
+      <a class="btn gold" href="mailto:birajsths8@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/biraj-malepati-bm7" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/birajsths8-beep" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="explore" aria-hidden="true"><i></i>Explore</div>
+  </div>
+
+  <div class="chapters" id="chapters">
+    <p class="select">Select a chapter</p>
+    <div class="viewport"><div class="track" id="track">
+      <button type="button" class="chapter" data-target="projects" style="--accent:#7d9fc4">
+        <span class="arrow">↗</span>
+        <span class="preview"><b>Port Authority Capstone</b><br>5.38M traffic records · RMSE ↓ ~50%<br><br><b>Supply Chain Forecasting</b><br>9,994 orders · seasonal models<br><br><b>Marketing Campaign Analytics</b><br>41,176 contacts · 11.27% response</span>
+        <span class="num">01</span><span class="ctitle">Analytics Projects</span>
+        <span class="cdesc">Forecasting, warehousing, and BI — measured by the decision each one changed.</span>
+        <span class="ghost" aria-hidden="true">P</span>
+      </button>
+      <button type="button" class="chapter" data-target="experience" style="--accent:#c9a24b">
+        <span class="arrow">↗</span>
+        <span class="preview"><b>Operations Officer</b> — Om Ad Service<br>50+ projects · 98% client satisfaction<br><br><b>Marketing Intern</b> — New Digital Media<br>5+ campaigns · engagement +40%<br><br><b>Data Specialist</b> — CloudFactory<br>Accuracy +20% · turnaround −15%</span>
+        <span class="num">02</span><span class="ctitle">Experience</span>
+        <span class="cdesc">Operations, marketing, and data quality — four years, counted in outcomes.</span>
+        <span class="ghost" aria-hidden="true">E</span>
+      </button>
+      <button type="button" class="chapter" data-target="skills" style="--accent:#9db98a">
+        <span class="arrow">↗</span>
+        <span class="preview">SQL · Python · R<br>Power BI (DAX) · Tableau<br>BigQuery · SSIS / ETL<br><br>Star &amp; snowflake schemas<br>Time-series forecasting<br>Requirements gathering</span>
+        <span class="num">03</span><span class="ctitle">Skills</span>
+        <span class="cdesc">The instruments — chosen by the job to be done, not by fashion.</span>
+        <span class="ghost" aria-hidden="true">S</span>
+      </button>
+      <button type="button" class="chapter" data-target="education" style="--accent:#c48a7d">
+        <span class="arrow">↗</span>
+        <span class="preview"><b>M.S. Business Analytics</b><br>University of New Haven · Dec 2026<br><br><b>B.B.A.</b> · GPA 3.71 / 4.00<br>Westcliff University · Sep 2023</span>
+        <span class="num">04</span><span class="ctitle">Education</span>
+        <span class="cdesc">Where the practice was formalised — West Haven, Connecticut.</span>
+        <span class="ghost" aria-hidden="true">§</span>
+      </button>
+      <button type="button" class="chapter" data-target="contact" style="--accent:#7dc4bc">
+        <span class="arrow">↗</span>
+        <span class="preview">West Haven, CT<br>birajsths8@gmail.com<br><br>Business Analyst<br>Marketing Analyst<br>Supply Chain Analyst</span>
+        <span class="num">05</span><span class="ctitle">Contact</span>
+        <span class="cdesc">Roles, collaborations, and conversations — the fastest route is email.</span>
+        <span class="ghost" aria-hidden="true">✦</span>
+      </button>
+    </div></div>
+    <div class="carousel-ctl">
+      <button class="ctl-btn" id="prevBtn" type="button" aria-label="Previous chapter">←</button>
+      <div class="dots" id="dots" aria-label="Chapters"></div>
+      <button class="ctl-btn" id="nextBtn" type="button" aria-label="Next chapter">→</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="metrics" aria-label="Selected results">
+      <div class="metric"><b>5.38M</b><span>traffic records cleaned &amp; integrated in the Port Authority capstone</span></div>
+      <div class="metric"><b>~50%</b><span>RMSE reduction from a seasonal baseline vs. a tree ensemble</span></div>
+      <div class="metric"><b>98%</b><span>client satisfaction across 50+ end-to-end projects</span></div>
+      <div class="metric"><b>25%</b><span>fewer delivery delays after capacity &amp; bottleneck analysis</span></div>
+    </div>
+
+    <section id="overview">
+      <p class="sec-eyebrow">The Analyst</p>
+      <h2 class="sec-title">Between stakeholders <em>and data</em></h2>
+      <p class="sec-sub">Business Analyst with an M.S. in Business Analytics and 4+ years of client-facing operations and project delivery experience — stakeholder requirements gathering and process optimization, paired with hands-on SQL, Python, R, Power BI, and Tableau. Based in West Haven, CT.</p>
+      <div class="role-switch" role="group" aria-label="View portfolio by target role">
+        <button type="button" data-role="business" aria-pressed="true">Business Analyst</button>
+        <button type="button" data-role="marketing" aria-pressed="false">Marketing Analyst</button>
+        <button type="button" data-role="supply" aria-pressed="false">Supply Chain Analyst</button>
+      </div>
+      <div class="focus" id="focusBox" aria-live="polite"></div>
+    </section>
+
+    <section id="projects">
+      <p class="sec-eyebrow">Selected Work</p>
+      <h2 class="sec-title">Analytics <em>Projects</em></h2>
+      <p class="sec-sub">Five pinned repositories — capstone forecasting, warehousing, predictive modeling, and two public-data studies in supply chain and marketing.</p>
+
+      <article class="project">
+        <div class="pnum">01</div>
+        <div>
+          <h3><a href="https://github.com/birajsths8-beep" target="_blank" rel="noopener">Port Authority Transportation Analytics</a></h3>
+          <div class="repo">port-authority-transportation-analytics · Capstone</div>
+          <p>A repeatable forecasting pipeline and a plain-language read on congestion, violations, and peak periods for non-technical leadership at the Port Authority of NY &amp; NJ.</p>
+          <ul>
+            <li>Engineered a Python pipeline integrating <b>5.38M traffic records</b> into <b>1,158 facility-month observations</b> across 8 facilities, with documented definitions, join coverage, and validation checks.</li>
+            <li>Chronological holdout validation showed a <b>seasonal baseline cut RMSE by ~50%</b> versus a tree ensemble — better accuracy <i>and</i> easier to explain.</li>
+            <li>Translated findings into operational planning and monitoring recommendations.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Time-series forecasting</span><span class="tag">Data quality</span></div>
+        </div>
+        <div class="result">RMSE ↓ ~50%</div>
+      </article>
+
+      <article class="project">
+        <div class="pnum">02</div>
+        <div>
+          <h3><a href="https://github.com/birajsths8-beep/supply-chain-demand-forecasting" target="_blank" rel="noopener">Supply Chain Demand Forecasting</a></h3>
+          <div class="repo">supply-chain-demand-forecasting</div>
+          <p>Demand forecasting on <b>9,994</b> Sample Superstore orders — which model actually earns its complexity?</p>
+          <ul>
+            <li>Benchmarked forecasting approaches on monthly sales; a <b>seasonal naive model won</b> with RMSE <b>$18,985.70</b>.</li>
+            <li>Sales broken down by category and region for planning conversations.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Forecasting</span><span class="tag">Supply chain</span></div>
+        </div>
+        <div class="result">RMSE $18,985.70</div>
+      </article>
+
+      <article class="project">
+        <div class="pnum">03</div>
+        <div>
+          <h3><a href="https://github.com/birajsths8-beep/marketing-campaign-analytics" target="_blank" rel="noopener">Marketing Campaign Analytics</a></h3>
+          <div class="repo">marketing-campaign-analytics</div>
+          <p>Campaign response analysis on the UCI Bank Marketing dataset — <b>41,176</b> contacts, <b>11.27%</b> response.</p>
+          <ul>
+            <li>Segmented response by prior campaign outcome and customer attributes to find where spend converts.</li>
+            <li>Charts and output tables packaged for a marketing audience, not just a notebook.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Campaign analytics</span><span class="tag">Segmentation</span></div>
+        </div>
+        <div class="result">11.27% response</div>
+      </article>
+
+      <article class="project">
+        <div class="pnum">04</div>
+        <div>
+          <h3><a href="https://github.com/birajsths8-beep" target="_blank" rel="noopener">Enterprise Data Warehouse &amp; OLAP</a></h3>
+          <div class="repo">enterprise-data-warehouse-olap · SQL Server</div>
+          <p>A warehouse built for structured, multi-dimensional analytical reporting.</p>
+          <ul>
+            <li>Extended a <b>star schema to snowflake</b> design in SQL Server.</li>
+            <li>Automated <b>SSIS ETL</b> packages and an <b>SSAS OLAP cube</b>; validated integrity with tested T-SQL scripts.</li>
+          </ul>
+          <div class="tags"><span class="tag">T-SQL</span><span class="tag">SSIS · SSAS</span><span class="tag">Data modeling</span></div>
+        </div>
+        <div class="result">Star → snowflake</div>
+      </article>
+
+      <article class="project">
+        <div class="pnum">05</div>
+        <div>
+          <h3><a href="https://github.com/birajsths8-beep" target="_blank" rel="noopener">Predictive Modeling, AutoML &amp; BI Suite</a></h3>
+          <div class="repo">predictive-modeling-automl-bi · ML + BI</div>
+          <p>Models and dashboards that put KPI performance in front of business audiences.</p>
+          <ul>
+            <li>Built &amp; validated <b>12+ models</b> — ARIMA, logistic regression, decision trees, k-NN, naive Bayes.</li>
+            <li>R, BigQuery ML, Vertex AI AutoML, plus a multimodal RAG workflow; interactive <b>Power BI (DAX)</b> and <b>Tableau</b> dashboards.</li>
+          </ul>
+          <div class="tags"><span class="tag">R</span><span class="tag">BigQuery ML</span><span class="tag">Power BI</span></div>
+        </div>
+        <div class="result">12+ models</div>
+      </article>
+    </section>
+
+    <section id="experience">
+      <p class="sec-eyebrow">Professional Timeline</p>
+      <h2 class="sec-title">Work <em>Experience</em></h2>
+      <div class="timeline">
+        <article class="job">
+          <div class="when">Apr 2020 – Aug 2024<span>Kathmandu, Nepal</span></div>
+          <div>
+            <h3>Operations Officer</h3><span class="org">Om Ad Service</span>
+            <ul>
+              <li>Led <b>50+ end-to-end outdoor advertising projects</b> from requirements gathering through production and delivery — <b>98% client satisfaction</b>, on-time completion.</li>
+              <li>Analyzed capacity constraints and production bottlenecks, cutting <b>delivery delays by 25%</b> and lifting <b>project ROI by 15%</b>.</li>
+              <li>Streamlined cross-functional and vendor handoffs for enterprise clients (IMS Group, Foodmandu, Surya Nepal), reducing redundant communications by <b>30%</b>.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Jun – Aug 2024<span>Sanepa, Nepal</span></div>
+          <div>
+            <h3>Marketing Intern</h3><span class="org">New Digital Media Service</span>
+            <ul>
+              <li>Supported <b>5+ digital marketing campaigns</b> and coordinated stakeholder presentations and events, contributing to a <b>40% increase in social media engagement</b>.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Feb 2020 – Jan 2024<span>Kathmandu, Nepal</span></div>
+          <div>
+            <h3>Data Specialist</h3><span class="org">CloudFactory (Sprout Technology Service Pvt. Ltd.)</span>
+            <ul>
+              <li>Structured data classification workflows and quality checks, improving <b>output accuracy by 20%</b> and shortening turnaround by <b>15%</b>; promoted from trainee to senior specialist within 12 months.</li>
+              <li>Consistently met strict SLA targets for speed and accuracy while protecting confidentiality across sensitive client datasets.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <p class="sec-eyebrow">Instruments</p>
+      <h2 class="sec-title">Skills &amp; <em>Craft</em></h2>
+      <div class="cols">
+        <div class="col"><h3>Data &amp; Programming</h3><p>Getting data clean, joined, and trustworthy</p>
+          <ul><li>SQL — SQL Server, BigQuery</li><li>Python — pandas, scikit-learn</li><li>R</li><li>Excel — Pivot Tables, advanced formulas</li></ul></div>
+        <div class="col"><h3>BI &amp; Data Modeling</h3><p>Reporting people can self-serve</p>
+          <ul><li>Power BI (DAX)</li><li>Tableau</li><li>Data warehousing — star / snowflake</li><li>ETL (SSIS) · KPI reporting</li></ul></div>
+        <div class="col"><h3>Analytics &amp; Business</h3><p>From model output to a decision</p>
+          <ul><li>Time-series forecasting</li><li>Regression &amp; classification</li><li>Requirements gathering</li><li>Stakeholder management · root-cause analysis</li></ul></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <p class="sec-eyebrow">Formation</p>
+      <h2 class="sec-title">Education</h2>
+      <div class="edu">
+        <div class="col"><h3>University of New Haven</h3><p class="deg">M.S. in Business Analytics</p><p>West Haven, CT · Dec 2026</p></div>
+        <div class="col"><h3>Westcliff University / Presidential Business School</h3><p class="deg">B.B.A. · GPA 3.71 / 4.00</p><p>Sep 2023</p></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="sec-eyebrow">Contact</p>
+      <h2>Looking for an analyst<br>who <em>ships?</em></h2>
+      <p>I'm targeting Business Analyst, Marketing Analyst, and Supply Chain Analyst roles. The fastest way to reach me is email or LinkedIn.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="mailto:birajsths8@gmail.com?subject=Analyst%20role%20—%20Biraj%20Malepati">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/biraj-malepati-bm7" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/birajsths8-beep" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </section>
+
+    <div class="publish">
+      <h2>Publish this on GitHub Pages</h2>
+      <p>This page is a single self-contained <code>index.html</code> — no build step. Download it, then:</p>
+      <ol>
+        <li>Create a public repo named <code>birajsths8-beep.github.io</code> on GitHub.</li>
+        <li>Upload the downloaded <code>index.html</code> to the repo root and commit.</li>
+        <li>In <b>Settings → Pages</b>, set the source to the <code>main</code> branch, root folder.</li>
+        <li>Your site goes live at <code>https://birajsths8-beep.github.io</code> within a minute or two.</li>
+      </ol>
+      <button class="btn gold" id="downloadBtn" type="button">↓ Download index.html</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> BIRAJ MALEPATI · WEST HAVEN, CT</span>
+  <span><a href="https://github.com/birajsths8-beep" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/biraj-malepati-bm7" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:birajsths8@gmail.com">Email</a></span>
+</footer>
+
+<script>
+var themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', function(){
+  var light = document.body.classList.toggle('light');
+  themeBtn.textContent = light ? '☀' : '☾';
+});
+
+var track = document.getElementById('track');
+var cards = Array.prototype.slice.call(track.children);
+var dotsBox = document.getElementById('dots');
+var current = 0, timer = null;
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+cards.forEach(function(_, i){
+  var d = document.createElement('button');
+  d.type = 'button';
+  d.setAttribute('aria-label', 'Go to chapter ' + (i + 1));
+  d.addEventListener('click', function(){ go(i); restart(); });
+  dotsBox.appendChild(d);
+});
+var dots = Array.prototype.slice.call(dotsBox.children);
+
+function go(i){
+  current = (i + cards.length) % cards.length;
+  var wide = track.parentElement.clientWidth >= 700;
+  var shown = wide
+    ? [(current + cards.length - 1) % cards.length, current, (current + 1) % cards.length]
+    : [current];
+  cards.forEach(function(c, j){
+    var pos = shown.indexOf(j);
+    c.classList.toggle('shown', pos !== -1);
+    c.style.order = pos === -1 ? 99 : pos;
+    c.classList.toggle('active', j === current);
+  });
+  dots.forEach(function(d, j){ d.classList.toggle('on', j === current); });
+}
+function restart(){
+  if (reduced) return;
+  clearInterval(timer);
+  timer = setInterval(function(){ go(current + 1); }, 4200);
+}
+cards.forEach(function(card, i){
+  card.addEventListener('click', function(){
+    if (i === current) {
+      document.getElementById(card.dataset.target).scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+    } else { go(i); restart(); }
+  });
+});
+document.getElementById('prevBtn').addEventListener('click', function(){ go(current - 1); restart(); });
+document.getElementById('nextBtn').addEventListener('click', function(){ go(current + 1); restart(); });
+var chaptersEl = document.getElementById('chapters');
+chaptersEl.addEventListener('mouseenter', function(){ clearInterval(timer); });
+chaptersEl.addEventListener('mouseleave', restart);
+chaptersEl.addEventListener('focusin', function(){ clearInterval(timer); });
+chaptersEl.addEventListener('focusout', restart);
+window.addEventListener('resize', function(){ go(current); });
+go(0); restart();
+
+var FOCUS = {
+  business: {
+    title: "For Business Analyst roles",
+    body: "I sit between stakeholders and data: gathering requirements, defining KPIs, and building the SQL, models, and dashboards that answer the question behind the request.",
+    points: ["<b>Requirements → reporting:</b> 50+ projects delivered from brief to handoff at 98% client satisfaction.", "<b>Forecasting that holds up:</b> chronological holdout validation on 5.38M records; the explainable model beat the complex one.", "<b>BI fluency:</b> Power BI (DAX) and Tableau dashboards tied to KPI definitions, not vanity charts."]
+  },
+  marketing: {
+    title: "For Marketing Analyst roles",
+    body: "Campaign work backed by measurement: I have run client-facing advertising delivery and digital campaigns, and I analyze performance with the same rigor as operational data.",
+    points: ["<b>Campaign delivery:</b> 50+ outdoor advertising projects for enterprise clients including IMS Group, Foodmandu, and Surya Nepal.", "<b>Digital engagement:</b> supported 5+ campaigns contributing to a 40% lift in social media engagement; 41,176-contact campaign study at 11.27% response.", "<b>Measurement stack:</b> SQL, Python, and BI dashboards for funnel, engagement, and ROI reporting — project ROI up 15% through bottleneck analysis."]
+  },
+  supply: {
+    title: "For Supply Chain Analyst roles",
+    body: "Operations is where I started: capacity, bottlenecks, vendor handoffs, and delivery timelines — now paired with forecasting and warehouse-grade data modeling.",
+    points: ["<b>Capacity &amp; bottlenecks:</b> analysis that cut delivery delays 25% and redundant handoffs 30%.", "<b>Demand forecasting:</b> facility-month time-series modeling across 8 facilities, plus a 9,994-order demand study where seasonal naive won at RMSE $18,985.70.", "<b>Data backbone:</b> star/snowflake warehousing, SSIS ETL, and OLAP for inventory- and flow-style reporting."]
+  }
+};
+var box = document.getElementById('focusBox');
+function renderRole(key){
+  var f = FOCUS[key];
+  box.innerHTML = '<p><strong>' + f.title + '.</strong> ' + f.body + '</p><ul>' +
+    f.points.map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul>';
+  document.querySelectorAll('.role-switch button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.role === key ? 'true' : 'false');
+  });
+}
+document.querySelectorAll('.role-switch button').forEach(function(b){
+  b.addEventListener('click', function(){ renderRole(b.dataset.role); });
+});
+renderRole('business');
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('downloadBtn').addEventListener('click', function(){
+  var clone = document.documentElement.cloneNode(true);
+  clone.querySelector('body').classList.remove('light');
+  var html = '<!doctype html>\n' + clone.outerHTML;
+  var blob = new Blob([html], {type:'text/html'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+</script>
+</body>
+</html>
